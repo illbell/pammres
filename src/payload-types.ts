@@ -72,6 +72,7 @@ export interface Config {
     'theme-groups': ThemeGroup;
     events: Event;
     news: News;
+    'gallery-photos': GalleryPhoto;
     partners: Partner;
     members: Member;
     'contact-messages': ContactMessage;
@@ -90,6 +91,7 @@ export interface Config {
     'theme-groups': ThemeGroupsSelect<false> | ThemeGroupsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
+    'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
@@ -320,6 +322,42 @@ export interface News {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Photos for the Gallery page. Use "Bulk upload" to add many at once.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-photos".
+ */
+export interface GalleryPhoto {
+  id: string;
+  /**
+   * What the photo shows, for screen readers, e.g. "Participants at the UST Fair".
+   */
+  alt: string;
+  /**
+   * Optional caption shown under the photo in the viewer.
+   */
+  caption?: string | null;
+  /**
+   * Photos with the same album name are grouped together, e.g. "The Filipino Mixed Methods Fair 2025".
+   */
+  album: string;
+  /**
+   * Orders albums and photos, newest first.
+   */
+  takenDate: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -554,6 +592,10 @@ export interface PayloadLockedDocument {
         value: string | News;
       } | null)
     | ({
+        relationTo: 'gallery-photos';
+        value: string | GalleryPhoto;
+      } | null)
+    | ({
         relationTo: 'partners';
         value: string | Partner;
       } | null)
@@ -700,6 +742,27 @@ export interface NewsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-photos_select".
+ */
+export interface GalleryPhotosSelect<T extends boolean = true> {
+  alt?: T;
+  caption?: T;
+  album?: T;
+  takenDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

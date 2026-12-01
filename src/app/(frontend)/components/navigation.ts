@@ -26,6 +26,9 @@ export const contactHref = '/contact'
 /** Public member directory (client roster, 2026-11-27). */
 export const membersHref = '/members'
 
+/** Photo gallery, uploaded by editors in the admin (2026-12-01). */
+export const galleryHref = '/gallery'
+
 export const partnerHref = '/contact#partner'
 
 export const footerQuickLinks: NavLink[] = [
@@ -42,6 +45,7 @@ export const footerProgramLinks: NavLink[] = [
   { label: 'Membership Portal', href: '/membership' },
   { label: 'Resources', href: '/resources' },
   { label: 'Upcoming Events', href: '/events' },
+  { label: 'Photo Gallery', href: '/gallery' },
 ]
 
 // Contact email, Facebook and the announcement bar are edited in the admin: Site Settings.

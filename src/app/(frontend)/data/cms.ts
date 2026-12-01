@@ -343,7 +343,7 @@ export type EventView = {
   registrationUrl?: string
   summary: string
   coverImage: { url: string; alt: string } | null
-  gallery: { url: string; alt: string }[]
+  gallery: { id: string; url: string; alt: string; width: number; height: number }[]
   description: Event['description']
 }
 
@@ -364,9 +364,19 @@ function toEventView(e: Event): EventView {
     registrationUrl: e.registrationUrl || undefined,
     summary: e.summary,
     coverImage: mediaUrl(e.coverImage),
-    gallery: (e.gallery ?? [])
-      .map((g) => mediaUrl(g))
-      .filter((g): g is { url: string; alt: string } => g !== null),
+    gallery: (e.gallery ?? []).flatMap((g) =>
+      typeof g === 'object' && g?.url
+        ? [
+            {
+              id: String(g.id),
+              url: g.url,
+              alt: g.alt ?? '',
+              width: g.width ?? 1200,
+              height: g.height ?? 900,
+            },
+          ]
+        : [],
+    ),
     description: e.description,
   }
 }
@@ -512,5 +522,59 @@ export const getNewsBySlug = cache((slug: string): Promise<NewsView | null> =>
       return docs[0] ? toNewsView(docs[0]) : null
     },
     () => null,
+  ),
+)
+
+/* ---------------------------------- Gallery ---------------------------------- */
+
+export type GalleryPhotoView = {
+  id: string
+  url: string
+  alt: string
+  caption?: string
+  width: number
+  height: number
+  takenDate: string
+}
+
+export type GalleryAlbum = { title: string; photos: GalleryPhotoView[] }
+
+/**
+ * Gallery photos grouped by album. Albums and the photos in them are newest
+ * first (by the date taken). No built-in fallback: photos only come from the CMS.
+ */
+export const getGalleryAlbums = cache((): Promise<GalleryAlbum[]> =>
+  load(
+    'gallery photos',
+    async () => {
+      const payload = await getClient()
+      const { docs } = await payload.find({
+        collection: 'gallery-photos',
+        sort: '-takenDate',
+        limit: 1000,
+        pagination: false,
+        depth: 0,
+        overrideAccess: false,
+      })
+      const albums = new Map<string, GalleryPhotoView[]>()
+      for (const d of docs) {
+        if (!d.url) continue
+        const title = d.album?.trim() || 'PAMMRES Events'
+        const list = albums.get(title) ?? []
+        list.push({
+          id: String(d.id),
+          url: d.url,
+          alt: d.alt,
+          caption: d.caption || undefined,
+          width: d.width ?? 1200,
+          height: d.height ?? 900,
+          takenDate: d.takenDate,
+        })
+        albums.set(title, list)
+      }
+      // Map keeps insertion order, so albums follow their newest photo.
+      return [...albums].map(([title, photos]) => ({ title, photos }))
+    },
+    () => [],
   ),
 )

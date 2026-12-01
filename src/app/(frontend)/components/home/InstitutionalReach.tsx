@@ -5,6 +5,7 @@ import React from 'react'
 import { resolvePhoto, type SitePhoto as SitePhotoData } from '../../content/images'
 import { getHomePartners, type PartnerView } from '../../data/cms'
 import { ArrowRightIcon } from '../icons'
+import { galleryHref } from '../navigation'
 import { SectionHeading } from '../SectionHeading'
 import { SitePhoto } from '../SitePhoto'
 import { textLink } from '../ui'
@@ -120,8 +121,8 @@ export async function InstitutionalReach() {
           ))}
         </ul>
         <div className="mt-10 text-center">
-          <Link href="/events#past" className={`${textLink} inline-flex items-center gap-1.5`}>
-            Browse Past Trainings & Event Gallery
+          <Link href={galleryHref} className={`${textLink} inline-flex items-center gap-1.5`}>
+            Browse the Photo Gallery
             <ArrowRightIcon className="size-4" />
           </Link>
         </div>

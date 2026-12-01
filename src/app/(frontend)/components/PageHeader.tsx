@@ -20,6 +20,7 @@ const headerImages = {
   members: '/images/members-4.webp',
   contact: '/images/workshop-1.jpg',
   affiliates: '/images/members-1.webp',
+  gallery: '/images/workshop-3.webp',
 } as const
 
 export type PageHeaderImage = keyof typeof headerImages

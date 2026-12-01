@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import React from 'react'
 
 import { formatEventDates } from '../../components/events/dates'
+import { GalleryGrid } from '../../components/GalleryGrid'
 import { ArrowRightIcon } from '../../components/icons'
 import { PageHeader } from '../../components/PageHeader'
 import { button, textLink } from '../../components/ui'
@@ -74,19 +75,14 @@ export default async function EventPage({ params }: Props) {
               <h2 id="gallery-title" className="font-display text-2xl font-semibold text-navy">
                 Photos
               </h2>
-              <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {event.gallery.map((photo) => (
-                  <li key={photo.url} className="relative aspect-square overflow-hidden rounded-lg">
-                    <Image
-                      src={photo.url}
-                      alt={photo.alt}
-                      fill
-                      sizes="(min-width: 640px) 220px, 50vw"
-                      className="object-cover"
-                    />
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6">
+                <GalleryGrid
+                  title={event.title}
+                  photos={event.gallery}
+                  columns="columns-2 sm:columns-3"
+                  sizes="(min-width: 640px) 240px, 50vw"
+                />
+              </div>
             </section>
           )}
         </article>

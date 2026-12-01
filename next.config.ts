@@ -34,6 +34,10 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**',
       },
+      // Gallery page photos uploaded in the admin
+      {
+        pathname: '/api/gallery-photos/file/**',
+      },
       // Site images committed to /public/images (e.g. the home page hero photo)
       {
         pathname: '/images/**',

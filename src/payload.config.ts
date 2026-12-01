@@ -9,6 +9,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { ContactMessages } from './collections/ContactMessages'
 import { Events } from './collections/Events'
+import { GalleryPhotos } from './collections/GalleryPhotos'
 import { MemberPhotos } from './collections/MemberPhotos'
 import { Members } from './collections/Members'
 import { News } from './collections/News'
@@ -47,6 +48,7 @@ export default buildConfig({
     ThemeGroups,
     Events,
     News,
+    GalleryPhotos,
     Partners,
     Members,
     ContactMessages,
