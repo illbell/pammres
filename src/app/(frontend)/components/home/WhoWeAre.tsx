@@ -8,10 +8,11 @@ import { LogoMark } from '../LogoMark'
 import { SectionHeading } from '../SectionHeading'
 import { textLink } from '../ui'
 
-// Quick stats: member and study counts come from the client's member roster
-// (content/member-directory.ts); the year is the client's correction to the guide.
+// Quick stats: the study count comes from the client's member roster
+// (content/member-directory.ts). The member figure is fixed at "100+" (client
+// revision, 2026-12-01); the year is the client's correction to the guide.
 const getStats = (institutionCount: number) => [
-  { value: `${rosterTotals.members}`, label: 'researchers and educators in our member directory' },
+  { value: '100+', label: 'researchers and educators in our member directory' },
   { value: `${institutionCount}`, label: 'member institutions and agencies' },
   {
     value: `${rosterTotals.published + rosterTotals.ongoing}`,
