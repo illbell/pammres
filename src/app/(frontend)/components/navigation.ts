@@ -1,5 +1,6 @@
 // Site navigation shared by the header and footer.
-// Header items follow the client's 2026-11-26 revision, which replaces the guide's list.
+// Header items follow the client's 2026-11-26 revision, which replaces the guide's list,
+// plus Gallery (2026-12-01).
 
 export type NavLink = { label: string; href: string }
 
@@ -8,6 +9,7 @@ export const navItems: NavLink[] = [
   { label: 'About', href: '/about' },
   { label: 'Membership', href: '/membership' },
   { label: 'Events', href: '/events' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'News', href: '/news' },
   { label: 'Resources', href: '/resources' },
   { label: 'Contact', href: '/contact' },

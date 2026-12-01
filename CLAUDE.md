@@ -54,7 +54,7 @@ Nav items live in `src/app/(frontend)/components/navigation.ts` and are shared b
 
 - **Sticky header**:
   - Left: Q+Q emblem and the full association name.
-  - Center: Home | About | Membership | Events | News | Resources | Contact | Affiliates (client revision, 2026-11-26).
+  - Center: Home | About | Membership | Events | Gallery | News | Resources | Contact | Affiliates (client revision, 2026-11-26; Gallery added 2026-12-01).
   - Right: `Member Login` (outline button) and `Join PAMMRES` (solid crimson button).
 - **Pre-footer band**: crimson with a gold accent. Headline: "Ready to advance your mixed methods research journey?" Buttons: Join PAMMRES Today / Partner With Us for a Workshop.
 - **Footer, 4 columns**:
