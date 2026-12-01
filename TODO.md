@@ -28,6 +28,11 @@ Requested by PAMMRES after the progress review. Where these conflict with the gu
   - [x] Public **Member Directory** at `/members`: search and research-interest filter, grouped by institution; linked from the footer Quick Links, Resources and Membership.
   - [x] Home stats: member count and member research works come from the roster.
   - [x] Resources: the 4 Research Interest Group cards (with member counts) replace the placeholder; new Member Publications accordion.
+- [x] **Home stat (2026-12-01)**: the member-directory figure is fixed at "100+" (`WhoWeAre.tsx`).
+- [x] **Gallery page (2026-12-01)** at `/gallery`: new `Gallery Photos` upload collection (alt text, caption, album, date taken; bulk upload in the admin). Albums are newest first; photos open in a full-screen viewer. Linked from the footer Programs column and the home gallery strip.
+  - [ ] Upload the event photos in the admin **(needs client: photos)**.
+  - [ ] Decide whether Gallery belongs in the header nav (it currently has 8 items).
+- [x] **Events page (2026-12-01)**: "Trainings" → "Training"; the Conferences & Colloquia section is removed (upcoming conferences already show under Upcoming Webinars & Workshops).
   - [x] 16 member institutions added to `content/institutions.ts`. Run `pnpm seed` to add them to Partners (existing rows are untouched).
   - [ ] Confirm members agree to being listed publicly **(needs client)**. Their privacy consent covers membership processing.
   - [ ] Clean up roster entries with no institution (31 listed as "Unspecified / Independent") **(needs client)**.

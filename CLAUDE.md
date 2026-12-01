@@ -37,12 +37,14 @@ Rules:
 1. **Home**: hero, announcement/next-event bar, Who We Are snapshot, 4 Strategic Pillars, institution logo strip.
 2. **About Us**: Our Story & logo meaning; Vision, Mission & Core Values; National Officers & Executive Board; Theme Group Leaders; Constitution, By-Laws & past officers.
 3. **Membership & Chapters**: Why Join (benefits); categories & fees (client revision, 2026-11-26: Regular ₱500, Student ₱300, Institutional ₱2,000; set in `membershipFees` in `src/collections/membership.ts`); online application, payment verification (bank transfer/GCash) & member login. (The client removed the Regional & School Chapters section on 2026-11-26.)
-4. **Events, Training & Conferences**: upcoming webinars & workshops; conferences & colloquia (The Filipino Mixed Methods Fair); past trainings & gallery (2018 to present; the client corrected the start year).
+4. **Events, Training & Conferences**: upcoming webinars & workshops (all upcoming events, conferences included); past training & gallery (2018 to present; the client corrected the start year). The separate Conferences & Colloquia section was removed (2026-12-01) because it repeated upcoming conferences.
 5. **Research, Publications & Policy Impact**: removed (2026-11-27). The `/research` page had only placeholders and was linked from the footer alone, so it was deleted.
 6. **Resources** (`/resources`). The client dropped the Mentorship Program section (2026-11-26). It holds: Research Interest Groups & expertise directory; Learning Repository (recordings, slides, joint display guides, toolkits).
 7. **Linkages & Contact**: international & local partners (MMIRA, MOAs/MOUs); Sponsorship & Advocacy (host a workshop / sponsor); Contact & Secretariat (email, Facebook, inquiry form).
 
 Added by the client (2026-11-26): **News** (`/news`, from the `News` collection) and **Affiliates** (`/affiliates`: MMIRA, MMIRA-CC, MMIRA-Oceania, JSMMR).
+
+Added 2026-12-01: **Gallery** (`/gallery`, from the `Gallery Photos` upload collection, grouped by album).
 
 Added 2026-11-27: **Member Directory** (`/members`, public), built from the client's member roster. The roster workbook (`*.xlsx`) is git-ignored because it holds phones, emails and home addresses. `scripts/member-list-to-content.py` copies only an allow-list of columns into `content/member-directory.ts` and `content/publications.ts` (also used by the home stats and the Resources interest groups and publications). Re-run it when the roster changes; never import the workbook from app code.
 
@@ -105,7 +107,7 @@ Nav items live in `src/app/(frontend)/components/navigation.ts` and are shared b
 ## CMS content
 
 - **Editable in the admin (`/admin`):**
-  - collections: Officers, Theme Groups, Events, News, Partners, Members, Member Photos, Payment Receipts, Contact Messages
+  - collections: Officers, Theme Groups, Events, News, Gallery Photos, Partners, Members, Member Photos, Payment Receipts, Contact Messages
   - global: Site Settings (announcement, email, Facebook, address)
 - **Pages read content** through the loaders in `src/app/(frontend)/data/cms.ts`, never by calling Payload directly from components. The loaders fall back to `src/app/(frontend)/content/*` when the database is down.
 - **Two kinds of account:** editors (`users`, sign in at `/admin`) and members (`members`, sign in at `/login`). Access must check for an editor (`authenticated`/`isEditor` in `src/access/`), never just "someone is signed in". Give every new collection explicit `read/create/update/delete` (and `readVersions` if drafts) so Payload's "any signed-in user" default never applies.

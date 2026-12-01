@@ -42,9 +42,6 @@ function EmptyState({ children }: { children: React.ReactNode }) {
 
 export default async function EventsPage() {
   const { upcoming, past } = await getEvents()
-  const isGathering = (type: string) => type === 'conference' || type === 'colloquium'
-  // Past gatherings are listed under Past Trainings, so only upcoming ones show here.
-  const gatherings = upcoming.filter((e) => isGathering(e.type))
   const pastWithPhotos = past.filter((e) => e.gallery.length > 0 || e.coverImage)
 
   return (
@@ -53,7 +50,7 @@ export default async function EventsPage() {
       <PageHeader
         image="events"
         title="Events, Training & Conferences"
-        subtitle="Upcoming PAMMRES webinars, workshops and conferences, and past trainings since 2018."
+        subtitle="Upcoming PAMMRES webinars, workshops and conferences, and past training since 2018."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Events & Training' }]}
       />
 
@@ -62,7 +59,7 @@ export default async function EventsPage() {
           <SectionHeading
             id="upcoming-title"
             title="Upcoming Webinars & Workshops"
-            intro="Free mini-webinars, fellowship sessions, and annual methodology trainings."
+            intro="Free mini-webinars, fellowship sessions, and annual methodology training."
           />
           <div className="mt-10">
             {upcoming.length > 0 ? (
@@ -80,30 +77,12 @@ export default async function EventsPage() {
         </div>
       </section>
 
-      <section id="conferences" aria-labelledby="conferences-title" className="bg-cream">
-        <div className="mx-auto max-w-[1080px] px-4 py-20 md:px-6 md:py-24">
-          <SectionHeading
-            id="conferences-title"
-            title="Conferences & Colloquia"
-            intro="Flagship gatherings like The Filipino Mixed Methods Fair, including the UST event featuring Dr. John W. Creswell, and inter-academic colloquia."
-          />
-          {gatherings.length > 0 && (
-            <ul className="mt-10 space-y-6">
-              {gatherings.map((event) => (
-                <li key={event.id}>
-                  <EventCard event={event} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
-
-      <section id="past" aria-labelledby="past-title" className="bg-white">
+      {/* Cream so the bands still alternate (the Conferences & Colloquia section was removed, 2026-12-01) */}
+      <section id="past" aria-labelledby="past-title" className="bg-cream">
         <div className="mx-auto max-w-[1080px] px-4 py-20 md:px-6 md:py-24">
           <SectionHeading
             id="past-title"
-            title="Past Trainings & Gallery (2018–Present)"
+            title="Past Training & Gallery (2018–Present)"
             intro="Seminar-workshops and gatherings with partner universities, schools, and agencies."
           />
 
@@ -163,7 +142,7 @@ export default async function EventsPage() {
                 {trainingHistory.map((place) => (
                   <li
                     key={place}
-                    className="rounded-full border border-rule bg-cream px-4 py-2 text-base text-navy"
+                    className="rounded-full border border-rule bg-white px-4 py-2 text-base text-navy"
                   >
                     {place}
                   </li>
